@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Firmen-KI — Kennnummer</title>
+  <title>Firmen-Onboarding</title>
   <style>
     body { font-family: "Segoe UI", system-ui, sans-serif; margin: 2rem auto; max-width: 22rem; padding: 0 1rem; }
     h1 { font-size: 1.25rem; }
@@ -15,10 +15,7 @@
 </head>
 <body>
   <h1>Firmen-Onboarding</h1>
-  <p class="hint">
-    Vom Händler: <strong>acrisum.com/ki1</strong> öffnen, dann die <strong>Kennnummer</strong> nennen (Test: <strong>2233</strong>).
-    Anschließend Ihre Firmendaten eintragen.
-  </p>
+  <p class="hint"><strong>Kennnummer</strong> vom Büro — Test: <strong>2233</strong>.</p>
   <label for="nr">Kennnummer</label>
   <input id="nr" inputmode="numeric" autocomplete="off" placeholder="2233" />
   <button type="button" id="go">Weiter</button>
@@ -26,10 +23,8 @@
   <script>
     let cfg = {};
     const q = new URLSearchParams(location.search);
-    const mandant = (q.get("m") || "").trim();
-    const token = (q.get("t") || "").trim();
-    const vorf = (q.get("nr") || "").trim();
-    if (vorf) document.getElementById("nr").value = vorf;
+    let mandant = (q.get("m") || "").trim();
+    let token = (q.get("t") || "").trim();
 
     fetch("/firmen-ki1.json?" + Date.now())
       .then((r) => r.json())
@@ -45,29 +40,28 @@
       return o;
     }
 
-    document.getElementById("go").onclick = () => {
+    document.getElementById("go").onclick = async () => {
       const msg = document.getElementById("msg");
       const eingabe = (document.getElementById("nr").value || "").trim();
       const gate = String(cfg.kennung_test || cfg.kennung_firma || "2233").trim();
       const portal = pickPortal(cfg);
-      if (!eingabe) {
-        msg.textContent = "Bitte Kennnummer eingeben.";
-        return;
-      }
-      if (eingabe !== gate) {
-        msg.textContent = "Kennnummer nicht bekannt.";
-        return;
-      }
-      if (!portal) {
-        msg.textContent = "Portal noch nicht verbunden — IT prüft Fritz-Freigabe / ki.acrisum.com:3050.";
-        return;
-      }
+      if (!eingabe) { msg.textContent = "Bitte Kennnummer eingeben."; return; }
+      if (eingabe !== gate) { msg.textContent = "Kennnummer nicht bekannt."; return; }
+      if (!portal) { msg.textContent = "Verbindung wird eingerichtet — bitte kurz warten und neu versuchen."; return; }
       const basis = portal.endsWith("/") ? portal : portal + "/";
-      if (mandant && token) {
-        location.replace(basis + "kunde.html?m=" + encodeURIComponent(mandant) + "&t=" + encodeURIComponent(token) + "&nr=" + encodeURIComponent(eingabe));
-        return;
+      if (!mandant || !token) {
+        msg.textContent = "Einen Moment …";
+        try {
+          const r = await fetch(basis + "api/kunde/einstieg?kennung=" + encodeURIComponent(eingabe));
+          const j = await r.json();
+          if (j.ok && j.id && j.token) { mandant = j.id; token = j.token; }
+          else { msg.textContent = j.meldung || "Keine Einladung bereit."; return; }
+        } catch (e) {
+          msg.textContent = "Server nicht erreichbar (ki.acrisum.com:" + (cfg.ziel_port || 3050) + ").";
+          return;
+        }
       }
-      msg.textContent = "Einladung unvollständig — bitte den kompletten Link vom Händler öffnen (Enthält m= und t=).";
+      location.replace(basis + "kunde.html?m=" + encodeURIComponent(mandant) + "&t=" + encodeURIComponent(token));
     };
   </script>
 </body>
