@@ -21,24 +21,27 @@
   <button type="button" id="go">Weiter</button>
   <p class="err" id="msg"></p>
   <script>
+    const PORTAL_FALLBACK = "https://dosage-deserve-limits-mid.trycloudflare.com/";
     let cfg = {};
     const q = new URLSearchParams(location.search);
     let mandant = (q.get("m") || "").trim();
     let token = (q.get("t") || "").trim();
 
-    fetch("/firmen-ki1.json?" + Date.now())
-      .then((r) => r.json())
-      .then((j) => { cfg = j || {}; })
-      .catch(() => {});
+    function cfgLaden() {
+      const urls = [
+        "/firmen-ki1.json?" + Date.now(),
+        "https://raw.githubusercontent.com/manibauriedl-cmyk/acrisum-shop/main/firmen-ki1.json?" + Date.now(),
+      ];
+      return urls.reduce((p, u) => p.catch(() => fetch(u).then((r) => r.json())), Promise.reject());
+    }
+    cfgLaden().then((j) => { cfg = j || {}; }).catch(() => {});
 
     function pickPortal(c) {
       const o = (c.portal_https || c.portal_oeffentlich || c.portal || c.url || "").trim();
       if (o && o.startsWith("https://")) return o;
+      if (PORTAL_FALLBACK && PORTAL_FALLBACK.startsWith("https://")) return PORTAL_FALLBACK;
       if (o && !/^https?:\/\/(192\.168\.|127\.)/i.test(o) && location.protocol === "http:") return o;
-      const h = (c.named_hosts && c.named_hosts.onboarding) || "";
-      const p = c.ziel_port || 3050;
-      if (h) return "http://" + h + ":" + p + "/";
-      return o;
+      return PORTAL_FALLBACK || o;
     }
 
     document.getElementById("go").onclick = async () => {
