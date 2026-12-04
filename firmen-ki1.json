@@ -1,6 +1,7 @@
 {
-  "portal_oeffentlich": "http://ki.acrisum.com:3050/",
-  "portal": "http://ki.acrisum.com:3050/",
+  "portal_https": "https://dosage-deserve-limits-mid.trycloudflare.com/",
+  "portal_oeffentlich": "https://dosage-deserve-limits-mid.trycloudflare.com/",
+  "portal": "https://dosage-deserve-limits-mid.trycloudflare.com/",
   "portal_lan_fallback": "http://127.0.0.1:3050/",
   "kennung_test": "2233",
   "kennung_firma": "2233",

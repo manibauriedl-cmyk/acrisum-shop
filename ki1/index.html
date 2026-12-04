@@ -32,8 +32,9 @@
       .catch(() => {});
 
     function pickPortal(c) {
-      const o = (c.portal_oeffentlich || c.portal || c.url || "").trim();
-      if (o && !/^https?:\/\/(192\.168\.|127\.)/i.test(o)) return o;
+      const o = (c.portal_https || c.portal_oeffentlich || c.portal || c.url || "").trim();
+      if (o && o.startsWith("https://")) return o;
+      if (o && !/^https?:\/\/(192\.168\.|127\.)/i.test(o) && location.protocol === "http:") return o;
       const h = (c.named_hosts && c.named_hosts.onboarding) || "";
       const p = c.ziel_port || 3050;
       if (h) return "http://" + h + ":" + p + "/";
