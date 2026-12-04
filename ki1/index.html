@@ -15,9 +15,9 @@
 </head>
 <body>
   <h1>Firmen-Onboarding</h1>
-  <p class="hint"><strong>Kennnummer</strong> vom Büro — Test: <strong>2233</strong>.</p>
+  <p class="hint"><strong>Kennnummer</strong> vom Büro eingeben, dann <strong>Weiter</strong> — danach öffnet sich das Formular für Ihre Firmendaten.</p>
   <label for="nr">Kennnummer</label>
-  <input id="nr" inputmode="numeric" autocomplete="off" placeholder="2233" />
+  <input id="nr" inputmode="numeric" autocomplete="off" placeholder="Kennnummer" />
   <button type="button" id="go">Weiter</button>
   <p class="err" id="msg"></p>
   <script>
@@ -55,9 +55,9 @@
           const r = await fetch(basis + "api/kunde/einstieg?kennung=" + encodeURIComponent(eingabe));
           const j = await r.json();
           if (j.ok && j.id && j.token) { mandant = j.id; token = j.token; }
-          else { msg.textContent = j.meldung || "Keine Einladung bereit."; return; }
+          else { msg.textContent = j.meldung || "Keine Einladung bereit. Bitte Büro kontaktieren."; return; }
         } catch (e) {
-          msg.textContent = "Server nicht erreichbar (ki.acrisum.com:" + (cfg.ziel_port || 3050) + ").";
+          msg.textContent = "Gerade nicht erreichbar — bitte später noch einmal versuchen.";
           return;
         }
       }
