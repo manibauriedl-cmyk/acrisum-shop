@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Firmen-KI — Kennnummer</title>
+  <style>
+    body { font-family: "Segoe UI", system-ui, sans-serif; margin: 2rem auto; max-width: 22rem; padding: 0 1rem; }
+    h1 { font-size: 1.25rem; }
+    input { width: 100%; box-sizing: border-box; padding: 0.55rem; font-size: 1.1rem; margin: 0.5rem 0; }
+    button { width: 100%; padding: 0.65rem; font-size: 1rem; margin-top: 0.5rem; }
+    .hint { color: #57606a; font-size: 0.88rem; line-height: 1.45; }
+    .err { color: #cf222e; font-size: 0.9rem; min-height: 1.2em; }
+  </style>
+</head>
+<body>
+  <h1>Firmen-Onboarding</h1>
+  <p class="hint">
+    Vom Händler: <strong>acrisum.com/ki1</strong> öffnen, dann die <strong>Kennnummer</strong> nennen (Test: <strong>2233</strong>).
+    Anschließend Ihre Firmendaten eintragen.
+  </p>
+  <label for="nr">Kennnummer</label>
+  <input id="nr" inputmode="numeric" autocomplete="off" placeholder="2233" />
+  <button type="button" id="go">Weiter</button>
+  <p class="err" id="msg"></p>
+  <script>
+    let cfg = {};
+    const q = new URLSearchParams(location.search);
+    const mandant = (q.get("m") || "").trim();
+    const token = (q.get("t") || "").trim();
+    const vorf = (q.get("nr") || "").trim();
+    if (vorf) document.getElementById("nr").value = vorf;
+
+    fetch("/firmen-ki1.json?" + Date.now())
+      .then((r) => r.json())
+      .then((j) => { cfg = j || {}; })
+      .catch(() => {});
+
+    function pickPortal(c) {
+      const o = (c.portal_oeffentlich || c.portal || c.url || "").trim();
+      if (o && !/^https?:\/\/(192\.168\.|127\.)/i.test(o)) return o;
+      const h = (c.named_hosts && c.named_hosts.onboarding) || "";
+      const p = c.ziel_port || 3050;
+      if (h) return "http://" + h + ":" + p + "/";
+      return o;
+    }
+
+    document.getElementById("go").onclick = () => {
+      const msg = document.getElementById("msg");
+      const eingabe = (document.getElementById("nr").value || "").trim();
+      const gate = String(cfg.kennung_test || cfg.kennung_firma || "2233").trim();
+      const portal = pickPortal(cfg);
+      if (!eingabe) {
+        msg.textContent = "Bitte Kennnummer eingeben.";
+        return;
+      }
+      if (eingabe !== gate) {
+        msg.textContent = "Kennnummer nicht bekannt.";
+        return;
+      }
+      if (!portal) {
+        msg.textContent = "Portal noch nicht verbunden — IT prüft Fritz-Freigabe / ki.acrisum.com:3050.";
+        return;
+      }
+      const basis = portal.endsWith("/") ? portal : portal + "/";
+      if (mandant && token) {
+        location.replace(basis + "kunde.html?m=" + encodeURIComponent(mandant) + "&t=" + encodeURIComponent(token) + "&nr=" + encodeURIComponent(eingabe));
+        return;
+      }
+      msg.textContent = "Einladung unvollständig — bitte den kompletten Link vom Händler öffnen (Enthält m= und t=).";
+    };
+  </script>
+</body>
+</html>

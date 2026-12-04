@@ -1,0 +1,16 @@
+{
+  "portal_oeffentlich": "http://ki.acrisum.com:3050/",
+  "portal": "http://ki.acrisum.com:3050/",
+  "portal_lan_fallback": "http://127.0.0.1:3050/",
+  "kennung_test": "2233",
+  "kennung_firma": "2233",
+  "ziel_port": 3050,
+  "kurz_url": "https://acrisum.com/ki1",
+  "kurz": "acrisum.com/ki1",
+  "tel_ansage": "acrisum.com/ki1 — Kennnummer 2233",
+  "named_hosts": {
+    "onboarding": "ki.acrisum.com"
+  },
+  "zugang_modus": "universal",
+  "hinweis": "Fritz: Port 3050 auf diesen PC. Öffentlich ki.acrisum.com:3050 (DNS zeigt auf Ihre Fest-IP). Einstieg für Kunden immer https://acrisum.com/ki1?m=…&t=…"
+}
