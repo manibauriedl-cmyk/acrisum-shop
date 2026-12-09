@@ -51,7 +51,15 @@
       const msg = document.getElementById("msg");
       const eingabe = (document.getElementById("nr").value || "").trim();
       const gate = String(cfg.kennung_test || cfg.kennung_firma || "2233").trim();
-      const portal = (cfg.portal || cfg.url || "").trim();
+      function pickPortal(c) {
+        const o = (c.portal_oeffentlich || c.portal || c.url || "").trim();
+        if (o && !/^https?:\/\/(192\.168\.|127\.)/i.test(o)) return o;
+        const h = (c.named_hosts && c.named_hosts.onboarding) || "";
+        const p = c.ziel_port || 4060;
+        if ((c.zugang_modus || "") === "universal" && h) return "http://" + h + ":" + p + "/";
+        return o;
+      }
+      const portal = pickPortal(cfg);
       if (!eingabe) {
         msg.textContent = "Bitte Kennnummer eingeben.";
         return;

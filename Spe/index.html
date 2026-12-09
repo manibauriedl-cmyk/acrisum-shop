@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="description" content="Acrisum Omni Dolmetscher — P2P am Heim-PC, kein Microsoft-Cloud-Chat." />
+  <title>Acrisum · Dolmetscher (Spe)</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; margin: 0; padding: max(1rem, env(safe-area-inset-top)) 1rem 2rem; background: #0f1419; color: #e8eef2; }
+    main { max-width: 26rem; margin: 0 auto; }
+    h1 { font-size: 1.35rem; margin-bottom: 0.35rem; }
+    .stand { font-size: 0.8rem; color: #8b9cab; margin-bottom: 1rem; }
+    p { line-height: 1.5; color: #b8c5ce; }
+    a.btn { display: block; text-align: center; background: #3d8bfd; color: #fff; text-decoration: none; padding: 1rem; border-radius: 12px; font-size: 1.1rem; margin-top: 1rem; min-height: 48px; box-sizing: border-box; }
+    a.btn2 { display: block; text-align: center; color: #8ec8ff; text-decoration: none; padding: 0.75rem; margin-top: 0.5rem; font-size: 0.95rem; }
+    small { display: block; margin-top: 1.25rem; font-size: 0.85rem; color: #8b9cab; line-height: 1.45; }
+    code { font-size: 0.82rem; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Omni Dolmetscher</h1>
+    <p class="stand" id="stand"></p>
+    <p>Start auf eurem Winsu-Heim-PC — Übersetzung und Raum für zwei Handys (Audio direkt Gerät↔Gerät). Beim ersten Mal Kennwort wie vom Chef mitgeteilt.</p>
+    <a class="btn" id="go" href="#">Dolmetscher öffnen</a>
+    <a class="btn2" id="p2p" href="#">Direkt zum P2P-Raum</a>
+    <small>
+      Link: <code id="url"></code><br />
+      WLAN zu Hause: <code id="lan"></code><br />
+      Später weitere Zugänge: ein Heim-Port (<code>:3000</code>) mit Pfaden wie <code>/omni/</code> — nicht 20× Fritz öffnen.
+    </small>
+  </main>
+  <script>
+    (function () {
+      var k = "2233";
+      try {
+        var u = new URL(location.href);
+        var pk = u.searchParams.get("k") || u.searchParams.get("kennwort");
+        if (pk) k = pk;
+      } catch (e) {}
+      var q = "?k=" + encodeURIComponent(k);
+      var basis = "http://heim.acrisum.com:3000/omni/";
+      var ziel = basis + q + "#p2p";
+      var lan = "http://192.168.178.158:6045/" + q + "#p2p";
+      var d = new Date();
+      document.getElementById("stand").textContent =
+        "Stand " + ("0" + d.getDate()).slice(-2) + "." + ("0" + (d.getMonth() + 1)).slice(-2) + "." + d.getFullYear() + ", " +
+        ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+      document.getElementById("go").href = basis + q;
+      document.getElementById("p2p").href = ziel;
+      document.getElementById("url").textContent = ziel;
+      document.getElementById("lan").textContent = lan;
+      if (/iPhone|iPad|Android/i.test(navigator.userAgent)) {
+        setTimeout(function () { location.href = ziel; }, 500);
+      }
+    })();
+  </script>
+</body>
+</html>
