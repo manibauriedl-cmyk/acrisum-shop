@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Seite nicht gefunden · Acrisum</title>
+  <script>
+    (function () {
+      var p = location.pathname;
+      if (/^\/[Ss][Pp][Ee]\/?$/i.test(p)) {
+        location.replace("/Spe/" + (location.search || "") + (location.hash || ""));
+        return;
+      }
+    })();
+  </script>
+</head>
+<body>
+  <p>Seite nicht gefunden. <a href="/">Zur Startseite</a> · <a href="/Spe/">Omni Dolmetscher</a></p>
+</body>
+</html>
