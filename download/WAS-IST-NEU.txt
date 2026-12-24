@@ -1,3 +1,16 @@
+Hinweise zur Version 2.0.19 (Auslieferung T13)
+============================================
+
+Datum: 24.12.2026
+
+Was sich fuer Sie aendert
+-----------------------
+- Ruhigerer Desktop: Leiste am richtigen Bildschirm, keine Dauer-Neuordnung der Symbole.
+- Griff-Menue: Scrollbar rechts und Mausrad bei langen Listen.
+- Anheften-Katalog: Windows-Werkzeuge und Startmenue standard aufgeklappt.
+- Enthaelt 2.0.18 und fruehere Versionen.
+
+
 ﻿Hinweise zur Version 2.0.18 (Auslieferung T12)
 ============================================
 

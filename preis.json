@@ -1,7 +1,7 @@
 {
   "steigerung_aktiv": true,
-  "start_datum": "2026-09-28",
-  "start_cent": 100,
+  "start_datum": "2026-12-24",
+  "start_cent": 214,
   "plus_cent_pro_tag": 5,
   "deckel_cent": 1500,
   "waehrung": "eur",

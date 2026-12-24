@@ -1,10 +1,10 @@
 {
-  "version": "2.0.18",
-  "setup_url": "https://acrisum.com/download/launcher2-setup-2.0.18.exe",
-  "sha256": "4c8c7ded3ea6f61fac869ecf67937c1b5274ce3e266ab2347ea77e9136492880",
-  "portable_url": "https://acrisum.com/download/launcher2-2.0.18-portabel.zip",
-  "portable_sha256": "fe1fa278150d5a7e219ad0216d567ffbb0e31a472b738c3919b2477332f73670",
+  "version": "2.0.19",
+  "setup_url": "https://acrisum.com/download/launcher2-setup-2.0.19.exe",
+  "sha256": "749d08a860bbc1fc35517c565582f2196377bf727ac2d3f433f465e676436d85",
+  "portable_url": "https://acrisum.com/download/launcher2-2.0.19-portabel.zip",
+  "portable_sha256": "49b785874786de511b94c9d06461b73b347f58a12b1fc68f0514a10fc07095ab",
   "python": "3.11.9",
   "win_min": "6.3",
-  "hinweis": "Version 2.0.18 (T12): Ziehen vom Desktop klappt auch nach Setup „Als Administrator“ (Leiste startet ohne Admin-Rechte neu); Deinstall entfernt alles vom PC und fragt, ob Einstellungen gelöscht werden sollen. Enthält 2.0.17 (Setup UX), 2.0.16 und 2.0.15."
+  "hinweis": "Version 2.0.19 (T13): Ruhigerer Desktop; Griff-Menue scrollbar; Anheften-Katalog stabiler. Enthaelt 2.0.18."
 }
