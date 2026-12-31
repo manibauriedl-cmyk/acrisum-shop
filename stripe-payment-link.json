@@ -1,9 +1,9 @@
 {
   "ok": true,
-  "cent": 244,
-  "euro": "2,44",
-  "checkout_url": "https://buy.stripe.com/8x2cN46YH79cf5H8TpfIs1B",
+  "cent": 249,
+  "euro": "2,49",
+  "checkout_url": "https://buy.stripe.com/eVq00ier93X0cXz6LhfIs1C",
   "danke_url": "https://acrisum.com/danke.html",
-  "datum": "2026-12-30",
+  "datum": "2026-12-31",
   "hinweis": "Tagespreis — Cloud sync (GitHub Actions)"
 }
